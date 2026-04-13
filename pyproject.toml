@@ -3,9 +3,11 @@ name = "disaster-tweets"
 version = "0.1.0"
 requires-python = ">=3.9"
 dependencies = [
+    "emoji==0.6.0",
     "matplotlib>=3.9.4",
     "numpy>=2.0.2",
     "pandas>=2.3.3",
+    "python-dotenv>=1.1.1",
     "scikit-learn>=1.6.1",
     "torch>=2.8.0",
     "torchmetrics>=1.8.2",
@@ -22,4 +24,103 @@ legacy = [
 [dependency-groups]
 dev = [
     "ipykernel>=6.31.0",
+    "ruff>=0.15.8",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = [
+    ".venv",
+    "__pycache__",
+    "models",
+    "old_shet",
+    "sub",
+]
+
+[tool.ruff.lint]
+ignore = [
+    "RUF001",
+    "PLR0913",
+    "A002",
+    "A003",
+    "ARG001",
+    "ARG002",
+    "COM812",
+    "DTZ007",
+    "G004",
+    "E501",
+    "N806",
+    "PLR2004",
+    "RUF100",
+    "S101",
+    "S308",
+    "RUF012",
+    "COM819",
+    "ISC001",
+    "Q000",
+    "Q001",
+    "Q002",
+    "Q003",
+    "W191",
+    "PLC0415",
+    "PT018",
+    "ERA001",
+    "PLR0402",
+    "PLW2901",
+    "RET504",
+]
+
+select = [
+    "E",
+    "F",
+    "W",
+    "C90",
+    "I",
+    "N",
+    "UP",
+    "S",
+    "BLE",
+    "B",
+    "A",
+    "COM",
+    "C4",
+    "DTZ",
+    "T10",
+    "EM",
+    "EXE",
+    "ISC",
+    "ICN",
+    "G",
+    "INP",
+    "PIE",
+    "PT",
+    "Q",
+    "RET",
+    "SIM",
+    "TID",
+    "ARG",
+    "PTH",
+    "ERA",
+    "PGH",
+    "PL",
+    "TRY",
+    "RSE",
+    "SLF",
+    "RUF",
+]
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = [
+    "classmethod",
+    "pydantic.validator",
+    "pydantic.root_validator",
+    "root_validator",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true

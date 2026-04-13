@@ -1,4 +1,4 @@
-import torch, torch.nn as nn, torch.utils.data as tud
+import torch.nn as nn
 
 class SimpleMeanEmb(nn.Module):
     def __init__(self, vocab_size, embedding_dim=256, num_classes=1):

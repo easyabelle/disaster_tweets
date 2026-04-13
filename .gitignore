@@ -1,0 +1,6 @@
+.codex
+.env
+.vscode/
+AGENTS.md
+sub
+models/*.pth
